@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICARUS Breeding</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-icarus { font-family: 'Rajdhani', 'Inter', system-ui, sans-serif; letter-spacing: 0.08em; }
+
+    /* Deep tactical backdrop behind the Prospector Field Guide tablet */
+    .dark body {
+      background-color: #090b0b;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(184, 194, 140, 0.06), transparent 55%),
+        linear-gradient(rgba(184, 194, 140, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 194, 140, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Rugged Field Guide Tablet Shell */
+    .dark .tablet-shell {
+      background: linear-gradient(180deg, #1b2021 0%, #15191a 100%);
+      border: 2px solid #2e3536;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        inset 0 0 24px rgba(0, 0, 0, 0.65),
+        0 20px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Inner Screen Surface with subtle crosshair grid */
+    .dark .tablet-screen {
+      background-color: #141716;
+      background-image:
+        linear-gradient(rgba(184, 194, 140, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 194, 140, 0.035) 1px, transparent 1px),
+        linear-gradient(135deg, transparent 49.8%, rgba(184, 194, 140, 0.025) 50%, transparent 50.2%);
+      background-size: 64px 64px, 64px 64px, 240px 240px;
+      border: 1px solid #3c4237;
+    }
+
+    /* Olive-gold active underline tab matching in-game HUD */
+    .icarus-tab-active {
+      color: #d6dfb1;
+      border-bottom: 2px solid #b8c28c;
+      background: linear-gradient(180deg, rgba(184, 194, 140, 0.02) 0%, rgba(184, 194, 140, 0.14) 100%);
+    }
+    .icarus-tab-inactive {
+      color: #8b9188;
+      border-bottom: 2px solid transparent;
+    }
+    .icarus-tab-inactive:hover {
+      color: #d6dfb1;
+      background: rgba(184, 194, 140, 0.05);
+    }
+
+    /* Cooling vents on tablet bezel */
+    .vent-slot {
+      height: 5px;
+      border-radius: 999px;
+      background: #0b0d0d;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* Slim tactical scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #101312; }
+    ::-webkit-scrollbar-thumb { background: #7f8660; }
+    ::-webkit-scrollbar-thumb:hover { background: #b8c28c; }
+  </style>
+</head>
+<body class="min-h-screen bg-stone-200 text-stone-900 dark:text-[#d9ddd6] antialiased py-4 px-2 sm:px-4">
+
+  <!-- Prospector Field Guide Tablet Container -->
+  <div class="tablet-shell max-w-6xl mx-auto rounded-lg p-2.5 sm:p-4 bg-stone-300 dark:bg-[#181c1d]">
+
+    <!-- Top Bezel Cooling Vents -->
+    <div class="hidden sm:flex items-center justify-center gap-4 pb-2.5 px-12">
+      <div class="vent-slot w-16"></div>
+      <div class="vent-slot w-20"></div>
+      <div class="vent-slot w-24"></div>
+      <div class="vent-slot w-20"></div>
+      <div class="vent-slot w-16"></div>
+    </div>
+
+    <!-- Inner Display Screen -->
+    <div class="tablet-screen rounded-sm bg-white dark:bg-[#141716] overflow-hidden shadow-inner">
+
+      <!-- Top Field Guide Header Bar -->
+      <header class="border-b border-stone-300 dark:border-[#b8c28c]/30 bg-stone-50/95 dark:bg-[#111413]/95 backdrop-blur px-4 sm:px-6 pt-3 pb-0">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-200 dark:border-[#b8c28c]/20">
+          <div class="flex items-center gap-3">
+            <!-- Self-contained ICARUS Breeding SVG emblem -->
+            <div class="w-11 h-11 shrink-0 bg-[#141716] border border-[#b8c28c]/40 shadow-inner overflow-hidden" title="ICARUS Breeding">
+              <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ICARUS Breeding logo">
+                <defs>
+                  <linearGradient id="ibGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#f6c75a" />
+                    <stop offset="50%" stop-color="#e5a93b" />
+                    <stop offset="100%" stop-color="#b67d1e" />
+                  </linearGradient>
+                  <linearGradient id="ibPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#2a3031" />
+                    <stop offset="100%" stop-color="#161a1b" />
+                  </linearGradient>
+                </defs>
+                <!-- Riveted plate background -->
+                <rect x="2" y="2" width="96" height="96" rx="4" fill="url(#ibPlate)" stroke="#4e564a" stroke-width="2" />
+                <!-- Corner rivets -->
+                <circle cx="9" cy="9" r="2" fill="#101313" stroke="#6c7566" stroke-width="0.8" />
+                <circle cx="91" cy="9" r="2" fill="#101313" stroke="#6c7566" stroke-width="0.8" />
+                <circle cx="9" cy="91" r="2" fill="#101313" stroke="#6c7566" stroke-width="0.8" />
+                <circle cx="91" cy="91" r="2" fill="#101313" stroke="#6c7566" stroke-width="0.8" />
+                <!-- Amber hazard corner accents -->
+                <path d="M68 4 L73 4 L69 9 L64 9 Z M76 4 L81 4 L77 9 L72 9 Z" fill="#e5a93b" opacity="0.85" />
+                <path d="M19 91 L24 91 L20 96 L15 96 Z M27 91 L32 91 L28 96 L23 96 Z" fill="#e5a93b" opacity="0.85" />
+                <!-- Outer crosshair ring -->
+                <circle cx="50" cy="50" r="34" fill="none" stroke="#5ec2d8" stroke-width="1" opacity="0.45" stroke-dasharray="4 3" />
+                <line x1="12" y1="50" x2="22" y2="50" stroke="#e5a93b" stroke-width="1.5" />
+                <line x1="78" y1="50" x2="88" y2="50" stroke="#e5a93b" stroke-width="1.5" />
+                <line x1="50" y1="12" x2="50" y2="20" stroke="#e5a93b" stroke-width="1.5" />
+                <!-- Stylized DNA double helix backdrop -->
+                <path d="M26 28 C38 38, 62 38, 74 28" fill="none" stroke="url(#ibGold)" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+                <path d="M26 72 C38 62, 62 62, 74 72" fill="none" stroke="url(#ibGold)" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+                <!-- Crest / wing chevron -->
+                <polygon points="50,18 62,30 55,34 50,27 45,34 38,30" fill="#8f9768" stroke="#d6dfb1" stroke-width="0.6" />
+                <!-- IB Monogram -->
+                <text x="50" y="61" text-anchor="middle" font-family="Rajdhani, Inter, sans-serif" font-weight="700" font-size="34" letter-spacing="1" fill="url(#ibGold)" stroke="#141716" stroke-width="0.6">IB</text>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-icarus text-xl sm:text-2xl font-bold uppercase text-stone-900 dark:text-[#e5a93b] leading-none">
+                ICARUS Breeding
+              </h1>
+              <p class="font-icarus text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-[#b8c28c]/80 mt-0.5">
+                Prospectors Breeding Guide &bull; Powered By Gemini 3 Flash
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="themeToggleBtn" type="button" title="Toggle Light/Dark Mode" class="px-2.5 py-1 text-xs font-semibold bg-stone-100 dark:bg-[#1c201f] hover:bg-stone-200 dark:hover:bg-[#272d2b] border border-stone-300 dark:border-[#495144] transition cursor-pointer">
+              &#9728;&#65039;
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabs + Compact In-Game Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1">
+            <button
+              id="tabGuideBtn"
+              type="button"
+              class="font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer icarus-tab-active"
+            >
+              Reference Guide
+            </button>
+            <button
+              id="tabTrackerBtn"
+              type="button"
+              class="font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer inline-flex items-center gap-2 icarus-tab-inactive"
+            >
+              <span>Breeding Tracker</span>
+              <span id="trackerCountBadge" class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-stone-200 dark:bg-[#232825] text-stone-700 dark:text-[#e5a93b] border border-stone-300 dark:border-[#495144]">0</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 pb-1.5 sm:pb-0">
+            <div id="statusToast" class="text-xs text-[#e5a93b] font-medium min-h-[1rem] hidden sm:block"></div>
+            <div class="flex items-center border border-stone-300 dark:border-[#b8c28c]/40 bg-white dark:bg-[#0e1110]">
+              <input
+                id="searchInput"
+                type="text"
+                placeholder="Search..."
+                class="w-44 sm:w-56 bg-transparent px-2.5 py-1 text-xs focus:outline-none text-stone-800 dark:text-[#d6dfb1] placeholder:text-stone-400 dark:placeholder:text-[#6f766a]"
+              />
+              <button id="clearSearchBtn" type="button" class="px-2 py-1 text-xs font-bold text-stone-500 dark:text-[#b8c28c] hover:bg-stone-100 dark:hover:bg-[#1f2421] border-l border-stone-300 dark:border-[#b8c28c]/30 cursor-pointer" title="Clear search">
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Screen Content -->
+      <main class="px-4 sm:px-6 py-5 space-y-5">
+
+        <!-- REFERENCE GUIDE VIEW -->
+        <div id="guideView" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-[#2d332d]">
+            <div class="font-icarus text-xs uppercase tracking-[0.15em] text-stone-500 dark:text-[#b8c28c]">
+              Genetics Database &amp; Species Phenotypes
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="expandAllBtn" type="button" class="font-icarus px-3 py-1 text-xs font-semibold uppercase bg-white dark:bg-[#1a1f1d] hover:bg-stone-100 dark:hover:bg-[#242a27] border border-stone-300 dark:border-[#495144] transition cursor-pointer">
+                Expand All
+              </button>
+              <button id="collapseAllBtn" type="button" class="font-icarus px-3 py-1 text-xs font-semibold uppercase bg-white dark:bg-[#1a1f1d] hover:bg-stone-100 dark:hover:bg-[#242a27] border border-stone-300 dark:border-[#495144] transition cursor-pointer">
+                Collapse All
+              </button>
+            </div>
+          </div>
+
+          <div id="sectionsContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- BREEDING TRACKER VIEW -->
+        <div id="trackerView" class="hidden space-y-5">
+          <!-- Naming System Logger Card -->
+          <section class="border border-stone-300 dark:border-[#b8c28c]/35 bg-white dark:bg-[#111413] p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-200 dark:border-[#2b302a]">
+              <div>
+                <h2 class="font-icarus text-lg font-bold uppercase text-stone-900 dark:text-[#e5a93b]">Naming System Creature Logger</h2>
+                <p class="text-xs text-stone-500 dark:text-[#8b9188]">
+                  Format: <code class="font-mono text-amber-700 dark:text-[#b8c28c]">[Phenotype]-[Sex]-[VIG FIT PHY REF TGH ADP INS]-[Bloodline]-[Total]</code> (uses <strong>X</strong> for 10)
+                </p>
+              </div>
+              <div class="flex items-center gap-2 bg-stone-100 dark:bg-[#0c0e0d] border border-stone-300 dark:border-[#e5a93b]/50 px-3 py-1.5">
+                <span class="font-icarus text-[11px] uppercase text-stone-500 dark:text-[#8b9188] font-semibold">Preview:</span>
+                <code id="trackerNamePreview" class="font-mono text-sm font-bold text-amber-700 dark:text-[#e5a93b]">0-M-3333333-AL-21</code>
+                <button id="copyPreviewBtn" type="button" class="ml-1 font-icarus px-2.5 py-0.5 text-xs font-bold uppercase bg-[#e5a93b] hover:bg-[#f2bb54] text-stone-950 transition cursor-pointer">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label for="trBreed" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Breed / Species</label>
+                <select id="trBreed" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#e5a93b]"></select>
+              </div>
+              <div>
+                <label for="trPhenotype" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Phenotype (0–7)</label>
+                <select id="trPhenotype" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#e5a93b]">
+                  <option value="0">0 (Common / Base)</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <div>
+                <label for="trSex" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Sex</label>
+                <select id="trSex" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#e5a93b]">
+                  <option value="M">M (Male)</option>
+                  <option value="F">F (Female)</option>
+                </select>
+              </div>
+              <div>
+                <label for="trBloodline" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Bloodline</label>
+                <select id="trBloodline" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#e5a93b]"></select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Genotype Stats (0–10, clockwise from top)</span>
+                <span id="trTotalPointsLabel" class="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400">Total Points: 21</span>
+              </div>
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                <div>
+                  <label for="gtInVig" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">VIG</label>
+                  <input id="gtInVig" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInFit" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">FIT</label>
+                  <input id="gtInFit" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInPhy" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">PHY</label>
+                  <input id="gtInPhy" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInRef" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">REF</label>
+                  <input id="gtInRef" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInTgh" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">TGH</label>
+                  <input id="gtInTgh" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInAdp" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">ADP</label>
+                  <input id="gtInAdp" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+                <div>
+                  <label for="gtInIns" class="block font-icarus text-[11px] font-bold text-center text-stone-500 dark:text-[#8b9188] mb-1">INS</label>
+                  <input id="gtInIns" type="number" min="0" max="10" value="3" class="gt-stat-input w-full text-center border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] py-1.5 text-sm font-mono font-semibold focus:outline-none focus:border-[#e5a93b]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="trNotes"
+                type="text"
+                placeholder="Optional notes (e.g., Generation 2, breeder pair A, kept for speed)..."
+                class="flex-1 border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#e5a93b]"
+              />
+              <button id="cancelEditBtn" type="button" class="hidden font-icarus px-4 py-2 text-sm font-bold uppercase bg-stone-200 dark:bg-[#232825] hover:bg-stone-300 dark:hover:bg-[#2d332f] text-stone-800 dark:text-[#d9ddd6] border border-stone-300 dark:border-[#495144] transition cursor-pointer">
+                Cancel
+              </button>
+              <button id="logCreatureBtn" type="button" class="font-icarus px-6 py-2 text-sm font-bold uppercase bg-[#e5a93b] hover:bg-[#f2bb54] text-stone-950 transition cursor-pointer">
+                + Log Creature
+              </button>
+            </div>
+          </section>
+
+          <!-- Breeding Pair Suggester Card -->
+          <section class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#111413] p-5 space-y-4">
+            <div class="pb-3 border-b border-stone-200 dark:border-[#2b302a]">
+              <h2 class="font-icarus text-lg font-bold uppercase text-stone-900 dark:text-[#5ec2d8]">Breeding Pair Suggester</h2>
+              <p class="text-xs text-stone-500 dark:text-[#8b9188]">
+                Recommends the best Male + Female pair of the same breed using ICARUS inheritance rules (80% parent Phenotype/Bloodline, weighted Genotype rolls).
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label for="sugBreed" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Breed</label>
+                <select id="sugBreed" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#5ec2d8]"></select>
+              </div>
+              <div>
+                <label for="sugGoal" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Breeding Goal</label>
+                <select id="sugGoal" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#5ec2d8]">
+                  <option value="genotype">Genotype (Max Stats / Pacman)</option>
+                  <option value="phenotype">Phenotype — Target Color/Variant</option>
+                  <option value="bloodline">Bloodline — Target Trait</option>
+                </select>
+              </div>
+              <div id="sugTargetWrap">
+                <label id="sugTargetLabel" for="sugTarget" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Genotype Strategy</label>
+                <select id="sugTarget" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#5ec2d8]"></select>
+              </div>
+              <div id="sugStatWrap" class="hidden">
+                <label id="sugStatLabel" for="sugStat" class="block font-icarus text-[11px] font-semibold uppercase text-stone-500 dark:text-[#b8c28c] mb-1">Target Stat</label>
+                <select id="sugStat" class="w-full border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-3 py-2 text-sm focus:outline-none focus:border-[#5ec2d8]">
+                  <option value="ins">INS (Instinct — Yield &amp; Cargo)</option>
+                  <option value="adp">ADP (Adaptation — Temp Resist)</option>
+                  <option value="phy">PHY (Physique — Melee &amp; Weight)</option>
+                  <option value="tgh">TGH (Toughness — Phys. Resist)</option>
+                  <option value="ref">REF (Reflex — Speed)</option>
+                  <option value="fit">FIT (Fitness — Stamina)</option>
+                  <option value="vig">VIG (Vigor — Health)</option>
+                </select>
+              </div>
+            </div>
+            <div id="sugResults" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </section>
+
+          <!-- Logged Creatures Filter & List -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="flex items-center gap-1.5">
+                <label for="trFilterBreed" class="font-icarus text-xs font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Breed:</label>
+                <select id="trFilterBreed" class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-[#e5a93b]">
+                  <option value="ALL">All Breeds</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="trFilterSex" class="font-icarus text-xs font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Sex:</label>
+                <select id="trFilterSex" class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-[#e5a93b]">
+                  <option value="ALL">All</option>
+                  <option value="M">M (Male)</option>
+                  <option value="F">F (Female)</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="trFilterPhenotype" class="font-icarus text-xs font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Phenotype:</label>
+                <select id="trFilterPhenotype" class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-[#e5a93b]">
+                  <option value="ALL">All</option>
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="trFilterBloodline" class="font-icarus text-xs font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Bloodline:</label>
+                <select id="trFilterBloodline" class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-[#e5a93b]">
+                  <option value="ALL">All Bloodlines</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <label for="trSortBy" class="font-icarus text-xs font-semibold uppercase text-stone-500 dark:text-[#b8c28c]">Sort:</label>
+                <select id="trSortBy" class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#0c0e0d] px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-[#e5a93b]">
+                  <option value="newest">Newest Logged</option>
+                  <option value="total_desc">Total Points (High → Low)</option>
+                  <option value="total_asc">Total Points (Low → High)</option>
+                  <option value="name_asc">Generated Name (A → Z)</option>
+                  <option value="name_desc">Generated Name (Z → A)</option>
+                  <option value="sex">Sex (M then F)</option>
+                  <option value="bloodline">Bloodline (A → Z)</option>
+                </select>
+              </div>
+            </div>
+            <span id="trShowingLabel" class="font-mono text-xs text-stone-500 dark:text-[#8b9188]">Showing 0 of 0 logged</span>
+          </div>
+
+          <div id="trackerListContainer" class="space-y-4"></div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Bezel Nameplate -->
+    <div class="flex items-center justify-center pt-2.5 pb-0.5 select-none">
+      <div class="text-center">
+        <div class="font-icarus text-xs font-bold tracking-[0.28em] text-stone-500 dark:text-[#505853] uppercase">
+          Prospectors Breeding Guide
+        </div>
+        <div class="text-[9px] tracking-[0.2em] text-stone-400 dark:text-[#3a403d] uppercase">
+          Powered By Gemini 3 Flash
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'icarus_breeding_state_v4';
+
+      const DEFAULT_BREEDS = [
+        'Boar', 'Buffalo', 'Dune Raptor', 'Gribbler', 'Moa',
+        'Raptor (Geothermal)', 'Skulk', 'Slinker', 'Tusker', 'Ubis',
+        'Wolf', 'Woolly Mammoth'
+      ];
+
+      const DEFAULT_BLOODLINES = [
+        { name: 'Alpha', weight: 10, chance: '1.36%', growth: '+1 melee damage, +1 maximum health', freq: 'Every 1 level', fixed: '+20% size increase', notes: 'Growth stats affect Base Stat numbers instead of percentage of base value.' },
+        { name: 'Ambitious', weight: 50, chance: '6.80%', growth: 'N/A', freq: 'N/A', fixed: '+50% experience gained' },
+        { name: 'Bold', weight: 50, chance: '6.80%', growth: '+1 maximum stamina', freq: 'Every 2 levels', fixed: '-10 physical resistance' },
+        { name: 'Brave', weight: 50, chance: '6.80%', growth: '+1 melee damage', freq: 'Every 2 levels', fixed: '-10% maximum stamina' },
+        { name: 'Careful', weight: 50, chance: '6.80%', growth: '-1% perceived threat', freq: 'Every 1 level', fixed: '-10% movement speed' },
+        { name: 'Hardy', weight: 50, chance: '6.80%', growth: '+1 maximum health (Every 2 levels), +1 stamina regeneration (Every 1 level)', freq: 'Every 2 / 1 levels', fixed: '+10% food consumption' },
+        { name: 'Resolute', weight: 25, chance: '3.40%', growth: '+1% Fertilization Recovery speed, +1% stamina regeneration', freq: 'Every 1 level', fixed: '-10% maximum health' },
+        { name: 'Savage', weight: 25, chance: '3.40%', growth: '+1% chance to leech health on hit with attacks', freq: 'Every 1 level', fixed: '-50% health regeneration' },
+        { name: 'Stout', weight: 50, chance: '6.80%', growth: '+1 weight capacity', freq: 'Every 1 level', fixed: '+10% perceived threat' },
+        { name: 'Timid', weight: 50, chance: '6.80%', growth: '+1 movement speed', freq: 'Every 1 level', fixed: '-10% melee damage' },
+        { name: 'Unstable', weight: 25, chance: '3.40%', growth: '+1% genotype mutation chance, +1% phenotype mutation chance', freq: 'Every 2 levels', fixed: '-50% fertilization recovery speed' },
+        { name: 'Wild', weight: 300, chance: '40.82%', growth: '+1% chance to cause minor hemorrhage on hit with attacks', freq: 'Every 5 levels', fixed: '+5% food & water consumption' }
+      ];
+
+      const DEFAULT_GENOTYPES = [
+        { attr: 'Vigor (VIG)', stats: 'Maximum health', min: '-80 maximum health', max: '+200 maximum health' },
+        { attr: 'Fitness (FIT)', stats: 'Maximum stamina', min: '-80 maximum stamina', max: '+200 maximum stamina' },
+        { attr: 'Physique (PHY)', stats: 'Melee damage; Weight capacity', min: '-10 melee damage; -30 kg weight capacity', max: '+50 melee damage; +150 kg weight capacity' },
+        { attr: 'Reflex (REF)', stats: 'Movement speed', min: '-10% movement speed', max: '+25% movement speed' },
+        { attr: 'Toughness (TGH)', stats: 'Physical resistance', min: '-10 physical resistance', max: '+50 physical resistance' },
+        { attr: 'Adaptation (ADP)', stats: 'Cold and heat resistances', min: '-10% cold resistance; -10% heat resistance', max: '+50% cold resistance; +50% heat resistance' },
+        { attr: 'Instinct (INS)', stats: 'Milk/Egg time; Wool growth speed; Mount cargo slots', min: '+20% milk/egg time; -20% wool growth; -2 cargo slots', max: '-50% milk/egg time; +50% wool growth; +15 cargo slots' }
+      ];
+
+      const DEFAULT_SUGGESTIONS = [
+        { role: 'Combat & Tank', bloodlines: 'Alpha, Savage, Brave, Hardy', creatures: 'Wolf, Dune Raptor, Raptor (Geothermal), Boar, Woolly Mammoth, Tusker' },
+        { role: 'Fast Mount & Scout', bloodlines: 'Timid, Resolute, Bold', creatures: 'Moa, Buffalo, Ubis, Slinker' },
+        { role: 'Cargo & Pack Mule', bloodlines: 'Stout, Hardy, Alpha', creatures: 'Buffalo, Woolly Mammoth, Tusker, Ubis' },
+        { role: 'Breeding & Mutation', bloodlines: 'Unstable, Resolute', creatures: 'All breeds (great for chasing rare Phenotypes & higher Genotype totals)' },
+        { role: 'XP & Leveling', bloodlines: 'Ambitious', creatures: 'Any newly tamed juvenile or leveling mount' }
+      ];
+
+      const DEFAULT_PHENOTYPES = [
+        {
+          name: 'Boar',
+          summary: '5 rare phenotypes and 2 legendary phenotypes. Calculated using weighted numbers.',
+          details: 'Tameable: True • Behavior: Neutral • Diet: Herbivore • Maps: Olympus, Styx, Prometheus, Elysium (Forest, Desert, Grasslands, Volcanic) • Health: 100 / 341 / 657 / 750 • Damage: 20 / 41 / 62 / 70 • Speed: 800 Run / 999 Sprint • Traits: Inflicts Wound, Critical Area: Head, Weak to Frost (-50%) • Skinning: Leather, Bone, Fur, Raw Bacon, Raw White Meat, Wild Boar Vestige (Taxidermy).',
+          bestiary: 'Studying awards up to 1,500 bestiary points (Unlock 1: +10% Bacon Harvested From Animals; Unlock 2: +10% Food Effects Duration; Progressive: +1-5% Damage & Resistance vs Wild Boars).',
+          variants: [
+            { label: 'Boar / 0', weight: 2000, chance: '88.50%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.22%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Buffalo',
+          summary: '4 rare phenotypes and 3 legendary phenotypes. Calculated using weighted numbers.',
+          details: 'Tameable: True • Behavior: Neutral • Diet: Herbivore • Maps: Olympus, Styx, Prometheus (Forest, Grasslands, Volcanic) • Health: 600 / 767 / 933 / 1000 • Damage: 30 / 59 / 88 / 100 • Speed: 1000 Run / 1400 Sprint • Traits: Critical Area: Head, Slow, Weak to Poison (-100%) • Skinning (Knives): Leather (10-16), Fur (6-12), Raw Meat (5-8), Bone (2-8), Raw Gamey Meat (3-5, 30%), Buffalo Vestige (Taxidermy).',
+          breeding: 'Buffalo fertility serum crafted at the ranching station with 10 herbs + 3 Condensed Enzymes OR 10 herbs + 5 exotics. Inject males to fertilize nearby well-fed females.',
+          variants: [
+            { label: 'Buffalo / 0', weight: 2000, chance: '90.29%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.26%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.26%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.26%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.26%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 5, chance: '0.23%', rarity: 'Legendary' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.23%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.23%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Dune Raptor',
+          summary: '5 rare phenotypes and 2 legendary phenotypes. Calculated using weighted numbers.',
+          details: 'Tameable: True • Behavior: Aggressive • Diet: Carnivore • Maps: Elysium (Desert) • Fast pack predator adapted to desert biomes.',
+          variants: [
+            { label: 'Dune Raptor / 0', weight: 2000, chance: '88.50%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.22%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Gribbler',
+          summary: '5 rare phenotypes and 2 legendary phenotypes. Calculated using weighted numbers.',
+          details: 'Tameable: True • Behavior: Neutral • Distinct alien fauna introduced with husbandry/phenotype support.',
+          variants: [
+            { label: 'Gribbler / 0', weight: 2000, chance: '88.50%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.22%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Moa',
+          summary: '3 rare, 3 uncommon/mid-rare, and 1 legendary phenotype.',
+          details: 'Tameable: True • Behavior: Passive/Neutral • Diet: Herbivore • One of the fastest riding mounts in ICARUS. Gestation Time: ~50 minutes (3000s).',
+          breeding: 'Moa fertility serum uses Fruit + Condensed Enzymes OR Fruit + Exotics at the Ranching Station.',
+          variants: [
+            { label: 'Moa / 0', weight: 2000, chance: '89.69%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.24%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.24%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.24%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 25, chance: '1.12%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 25, chance: '1.12%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 25, chance: '1.12%', rarity: 'Rare' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Raptor (Geothermal)',
+          summary: '5 rare phenotypes and 2 legendary phenotypes.',
+          details: 'Tameable: True • Maps: Elysium Geothermal / Volcanic • Separate species from Dune Raptor (cannot cross-breed between Raptor types).',
+          variants: [
+            { label: 'Raptor / 0', weight: 2000, chance: '88.50%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.22%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        },
+        {
+          name: 'Woolly Mammoth',
+          summary: '5 rare phenotypes and 2 legendary phenotypes (8 variants total, 0–7).',
+          details: 'Tameable: True • Heavy arctic mount and pack animal.',
+          variants: [
+            { label: 'Woolly Mammoth / 0', weight: 2000, chance: '88.50%', rarity: 'Common' },
+            { label: 'Phenotype 1', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 2', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 3', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 4', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 5', weight: 50, chance: '2.21%', rarity: 'Rare' },
+            { label: 'Phenotype 6', weight: 5, chance: '0.22%', rarity: 'Legendary' },
+            { label: 'Phenotype 7', weight: 5, chance: '0.22%', rarity: 'Legendary' }
+          ]
+        }
+      ];
+
+      function defaultState() {
+        return {
+          openSections: { 'sec-genotypes': true, 'sec-pacman': false, 'sec-bloodlines': false, 'sec-suggestions': false, 'sec-phenotypes': true },
+          openCreatures: {},
+          trackerEntries: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return { ...defaultState(), ...parsed, trackerEntries: Array.isArray(parsed.trackerEntries) ? parsed.trackerEntries : [] };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'guide';
+      let searchQuery = '';
+      let editingEntryId = null;
+      let toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn('Local save failed:', err);
+        }
+      }
+
+      // ---- HELPERS ----
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('statusToast');
+        if (!el) return;
+        el.textContent = msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.textContent = ''; }, 2600);
+      }
+
+      function copyText(text, toastMsg = 'Copied to clipboard!') {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(toastMsg);
+        } catch (err) {
+          showToast('Copy failed');
+        }
+      }
+
+      function renderReferenceGuide() {
+        const container = document.getElementById('sectionsContainer');
+        if (!container) return;
+        const q = (searchQuery || '').trim().toLowerCase();
+
+        const makeSection = (id, title, badge, bodyHtml) => {
+          const isOpen = !!q || !!state.openSections[id];
+          return `
+            <section class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#111413] overflow-hidden">
+              <button type="button" data-toggle-section="${id}" class="w-full px-4 py-3 bg-stone-50 dark:bg-[#161a19] border-b border-stone-200 dark:border-[#2b302a] flex items-center justify-between gap-2 text-left cursor-pointer hover:bg-stone-100 dark:hover:bg-[#1c211f] transition">
+                <span class="font-icarus text-sm sm:text-base font-bold uppercase tracking-wider text-amber-700 dark:text-[#e5a93b] flex items-center gap-2">
+                  <span class="text-xs text-stone-400 dark:text-[#b8c28c]">${isOpen ? '▼' : '▶'}</span>
+                  ${escapeHtml(title)}
+                  <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-[#e5a93b] border border-amber-200 dark:border-[#e5a93b]/30">${escapeHtml(badge)}</span>
+                </span>
+              </button>
+              <div class="${isOpen ? '' : 'hidden'} p-4 space-y-3">
+                ${bodyHtml}
+              </div>
+            </section>
+          `;
+        };
+
+        const parts = [];
+
+        // Genotypes & Mechanics
+        const genoRows = DEFAULT_GENOTYPES.filter(g => !q || `${g.attr} ${g.stats} ${g.min} ${g.max}`.toLowerCase().includes(q));
+        if (genoRows.length) {
+          parts.push(makeSection('sec-genotypes', 'Genotypes & Mechanics', genoRows.length, `
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="text-[10px] uppercase tracking-wider text-stone-500 dark:text-[#8b9188] border-b border-stone-200 dark:border-[#2b302a]">
+                    <th class="py-2 pr-3 font-semibold">Attribute</th>
+                    <th class="py-2 pr-3 font-semibold">Affected Stats</th>
+                    <th class="py-2 pr-3 font-semibold">At 0 (Min)</th>
+                    <th class="py-2 font-semibold">At 10 (Max)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 dark:divide-[#232825]">
+                  ${genoRows.map(g => `
+                    <tr>
+                      <td class="py-2 pr-3 font-semibold text-stone-900 dark:text-[#d6dfb1] whitespace-nowrap">${escapeHtml(g.attr)}</td>
+                      <td class="py-2 pr-3 text-stone-600 dark:text-[#a7aea3]">${escapeHtml(g.stats)}</td>
+                      <td class="py-2 pr-3 text-rose-600 dark:text-rose-400 font-mono">${escapeHtml(g.min)}</td>
+                      <td class="py-2 text-emerald-600 dark:text-emerald-400 font-mono">${escapeHtml(g.max)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `));
+        }
+
+        // Pacman Breeding Guide
+        const pacmanText = 'pacman breeding dump stat zero 0 max stat 10 total 60 recommended breeding order genotypes bloodline phenotype recover stats low high';
+        if (!q || pacmanText.includes(q)) {
+          parts.push(makeSection('sec-pacman', 'Pacman Breeding Guide', 4, `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed text-stone-700 dark:text-[#b9c0b5]">
+              <div class="p-3 border border-stone-200 dark:border-[#2b302a] bg-stone-50 dark:bg-[#0e1110]">
+                <h4 class="font-icarus font-bold uppercase text-amber-700 dark:text-[#e5a93b] mb-1">1. What is Pacman Breeding?</h4>
+                <p>You can't max all 7 stats to <strong>10</strong>. By intentionally sacrificing 1 unwanted stat down to <strong>0</strong>, you free up room to push the other 6 stats up to <strong>10</strong> (60 total points).</p>
+              </div>
+              <div class="p-3 border border-stone-200 dark:border-[#2b302a] bg-stone-50 dark:bg-[#0e1110]">
+                <h4 class="font-icarus font-bold uppercase text-amber-700 dark:text-[#e5a93b] mb-1">2. High with High &amp; Low with Low</h4>
+                <p>Always breed <strong>high-with-high</strong> on stats you want to raise toward <strong>10</strong>, and <strong>low-with-low</strong> on your single dump stat to push it down to <strong>0</strong>.</p>
+              </div>
+              <div class="p-3 border border-stone-200 dark:border-[#2b302a] bg-stone-50 dark:bg-[#0e1110]">
+                <h4 class="font-icarus font-bold uppercase text-amber-700 dark:text-[#e5a93b] mb-1">3. Common Dump Stats</h4>
+                <p><strong>Combat:</strong> Dump INS or ADP. <strong>Scout / Moa:</strong> Dump INS or TGH. <strong>Pack Mule:</strong> Dump PHY or ADP.</p>
+              </div>
+              <div class="p-3 border border-stone-200 dark:border-[#2b302a] bg-stone-50 dark:bg-[#0e1110]">
+                <h4 class="font-icarus font-bold uppercase text-amber-700 dark:text-[#e5a93b] mb-1">4. Recommended Breeding Order</h4>
+                <p><strong>Genotypes first</strong> (takes longest), then <strong>Bloodline</strong> (~80% match pass chance), then <strong>Phenotype</strong> last (~80% match). If a new Alpha/Phenotype drops stats, just breed the baby back with your max-stat parent to recover them.</p>
+              </div>
+            </div>
+          `));
+        }
+
+        // Bloodlines
+        const blRows = DEFAULT_BLOODLINES.filter(b => !q || `${b.name} ${b.growth} ${b.fixed} ${b.notes || ''}`.toLowerCase().includes(q));
+        if (blRows.length) {
+          parts.push(makeSection('sec-bloodlines', 'Bloodlines', blRows.length, `
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="text-[10px] uppercase tracking-wider text-stone-500 dark:text-[#8b9188] border-b border-stone-200 dark:border-[#2b302a]">
+                    <th class="py-2 pr-3 font-semibold">Bloodline</th>
+                    <th class="py-2 pr-3 font-semibold">Weight</th>
+                    <th class="py-2 pr-3 font-semibold">% Chance</th>
+                    <th class="py-2 pr-3 font-semibold">Growth Stat</th>
+                    <th class="py-2 font-semibold">Fixed Stat</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 dark:divide-[#232825]">
+                  ${blRows.map(b => `
+                    <tr>
+                      <td class="py-2 pr-3 font-semibold text-stone-900 dark:text-[#d6dfb1] whitespace-nowrap">${escapeHtml(b.name)}</td>
+                      <td class="py-2 pr-3 font-mono text-stone-500 dark:text-[#8b9188]">${b.weight}</td>
+                      <td class="py-2 pr-3 font-mono text-amber-700 dark:text-[#e5a93b]">${escapeHtml(b.chance)}</td>
+                      <td class="py-2 pr-3 text-emerald-600 dark:text-emerald-400">${escapeHtml(b.growth)}</td>
+                      <td class="py-2 text-stone-600 dark:text-[#a7aea3]">${escapeHtml(b.fixed)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `));
+        }
+
+        // Bloodline Suggestions
+        const sugRows = DEFAULT_SUGGESTIONS.filter(s => !q || `${s.role} ${s.bloodlines} ${s.creatures}`.toLowerCase().includes(q));
+        if (sugRows.length) {
+          parts.push(makeSection('sec-suggestions', 'Bloodline Suggestions for Creatures', sugRows.length, `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              ${sugRows.map(s => `
+                <div class="p-3 border border-stone-200 dark:border-[#2b302a] bg-stone-50 dark:bg-[#0e1110]">
+                  <div class="font-icarus font-bold uppercase text-amber-700 dark:text-[#e5a93b]">${escapeHtml(s.role)}</div>
+                  <div class="text-stone-900 dark:text-[#d6dfb1] font-medium mt-0.5">${escapeHtml(s.bloodlines)}</div>
+                  <div class="text-stone-500 dark:text-[#8b9188] mt-1">${escapeHtml(s.creatures)}</div>
+                </div>
+              `).join('')}
+            </div>
+          `));
+        }
+
+        // Phenotypes
+        const phRows = DEFAULT_PHENOTYPES.filter(p => !q || `${p.name} ${p.summary} ${p.details} ${p.breeding || ''} ${p.bestiary || ''}`.toLowerCase().includes(q));
+        if (phRows.length) {
+          parts.push(makeSection('sec-phenotypes', `Phenotypes (${phRows.length} Creatures)`, phRows.length, `
+            <div class="divide-y divide-stone-200 dark:divide-[#232825] border border-stone-200 dark:border-[#2b302a]">
+              ${phRows.map(p => {
+                const open = !!q || !!state.openCreatures[p.name];
+                return `
+                  <div>
+                    <button type="button" data-toggle-creature="${escapeHtml(p.name)}" class="w-full px-3 py-2.5 flex items-center justify-between gap-2 bg-stone-50/70 dark:bg-[#141817] hover:bg-stone-100 dark:hover:bg-[#1a1f1e] text-left cursor-pointer">
+                      <span class="flex items-center gap-2">
+                        <span class="text-[10px] text-stone-400 dark:text-[#b8c28c]">${open ? '▼' : '▶'}</span>
+                        <span class="font-semibold text-sm text-stone-900 dark:text-[#d6dfb1]">${escapeHtml(p.name)}</span>
+                        <span class="text-[10px] font-mono px-1.5 py-0.5 border border-stone-300 dark:border-[#3c4237] text-stone-500 dark:text-[#8b9188]">${p.variants.length} variants</span>
+                      </span>
+                    </button>
+                    <div class="${open ? '' : 'hidden'} p-3 bg-white dark:bg-[#0e1110] space-y-2.5 text-xs">
+                      <p class="text-stone-600 dark:text-[#a7aea3] leading-relaxed">${escapeHtml(p.details)}</p>
+                      ${p.bestiary ? `<div class="p-2 border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/20 text-amber-900 dark:text-amber-200/90"><strong>Bestiary Unlocks:</strong> ${escapeHtml(p.bestiary)}</div>` : ''}
+                      ${p.breeding ? `<div class="p-2 border border-sky-500/30 bg-sky-50/40 dark:bg-sky-950/20 text-sky-900 dark:text-sky-200/90"><strong>Breeding:</strong> ${escapeHtml(p.breeding)}</div>` : ''}
+                      <div class="overflow-x-auto">
+                        <table class="w-full text-xs text-left border-collapse">
+                          <thead>
+                            <tr class="text-[10px] uppercase tracking-wider text-stone-500 dark:text-[#8b9188] border-b border-stone-200 dark:border-[#232825]">
+                              <th class="py-1.5 pr-3 font-semibold">Variant</th>
+                              <th class="py-1.5 pr-3 font-semibold">Weight</th>
+                              <th class="py-1.5 pr-3 font-semibold">% Chance</th>
+                              <th class="py-1.5 font-semibold text-right">Rarity</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-stone-100 dark:divide-[#1e2321]">
+                            ${p.variants.map(v => {
+                              const rCls = v.rarity === 'Legendary'
+                                ? 'text-amber-600 dark:text-amber-400 border-amber-500/40 bg-amber-500/10'
+                                : (v.rarity === 'Rare'
+                                  ? 'text-sky-600 dark:text-sky-400 border-sky-500/40 bg-sky-500/10'
+                                  : 'text-stone-500 dark:text-[#8b9188] border-stone-500/30 bg-stone-500/10');
+                              return `
+                                <tr>
+                                  <td class="py-1.5 pr-3 font-semibold text-stone-800 dark:text-[#d6dfb1]">${escapeHtml(v.label)}</td>
+                                  <td class="py-1.5 pr-3 font-mono text-stone-500 dark:text-[#8b9188]">${v.weight}</td>
+                                  <td class="py-1.5 pr-3 font-mono text-stone-700 dark:text-[#b9c0b5]">${escapeHtml(v.chance)}</td>
+                                  <td class="py-1.5 text-right"><span class="text-[10px] font-semibold px-1.5 py-0.5 border ${rCls}">${escapeHtml(v.rarity)}</span></td>
+                                </tr>
+                              `;
+                            }).join('')}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `));
+        }
+
+        container.innerHTML = parts.length
+          ? parts.join('')
+          : `<div class="border border-stone-300 dark:border-[#495144] bg-white dark:bg-[#111413] p-6 text-center text-xs text-stone-500 dark:text-[#8b9188]">No results found for "${escapeHtml(searchQuery)}".</div>`;
+
+        container.querySelectorAll('[data-toggle-section]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-section');
+            state.openSections[id] = !state.openSections[id];
+            saveState();
+            renderReferenceGuide();
+          });
+        });
+
+        container.querySelectorAll('[data-toggle-creature]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-toggle-creature');
+            state.openCreatures[name] = !state.openCreatures[name];
+            saveState();
+            renderReferenceGuide();
+          });
+        });
+      }
+
+      // ---- BREEDING TRACKER & PAIR SUGGESTER ----
+      function populateTrackerSelects() {
+        const breeds = Array.from(new Set([
+          ...DEFAULT_BREEDS,
+          ...DEFAULT_PHENOTYPES.map(p => p.name),
+          ...(state.trackerEntries || []).map(t => t.breed)
+        ])).filter(Boolean).sort();
+
+        const breedSel = document.getElementById('trBreed');
+        const prevBreed = breedSel.value;
+        breedSel.innerHTML = breeds.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        breedSel.value = (prevBreed && breeds.includes(prevBreed)) ? prevBreed : (breeds.includes('Ubis') ? 'Ubis' : breeds[0]);
+
+        const blSel = document.getElementById('trBloodline');
+        const prevBl = blSel.value;
+        const blNames = DEFAULT_BLOODLINES.map(b => b.name);
+        blSel.innerHTML = blNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)} (${escapeHtml(n.slice(0, 2).toUpperCase())})</option>`).join('');
+        if (prevBl && blNames.includes(prevBl)) blSel.value = prevBl;
+
+        const filterSel = document.getElementById('trFilterBreed');
+        const prevFilter = filterSel.value || 'ALL';
+        filterSel.innerHTML = `<option value="ALL">All Breeds</option>` + breeds.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        filterSel.value = (prevFilter === 'ALL' || breeds.includes(prevFilter)) ? prevFilter : 'ALL';
+
+        const filterBlSel = document.getElementById('trFilterBloodline');
+        if (filterBlSel) {
+          const prevFilterBl = filterBlSel.value || 'ALL';
+          filterBlSel.innerHTML = `<option value="ALL">All Bloodlines</option>` + blNames.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+          filterBlSel.value = (prevFilterBl === 'ALL' || blNames.includes(prevFilterBl)) ? prevFilterBl : 'ALL';
+        }
+
+        const sugBreedSel = document.getElementById('sugBreed');
+        const prevSug = sugBreedSel.value;
+        sugBreedSel.innerHTML = breeds.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        sugBreedSel.value = (prevSug && breeds.includes(prevSug)) ? prevSug : (breeds.includes('Ubis') ? 'Ubis' : breeds[0]);
+      }
+
+      function getTrackerFormStats() {
+        const ids = ['gtInVig', 'gtInFit', 'gtInPhy', 'gtInRef', 'gtInTgh', 'gtInAdp', 'gtInIns'];
+        const nums = ids.map(id => {
+          const val = parseInt(document.getElementById(id).value, 10);
+          return Math.max(0, Math.min(10, Number.isNaN(val) ? 0 : val));
+        });
+        const code = nums.map(n => n === 10 ? 'X' : String(n)).join('');
+        const total = nums.reduce((a, b) => a + b, 0);
+        return { nums, code, total };
+      }
+
+      function updateTrackerPreview() {
+        const ph = document.getElementById('trPhenotype').value;
+        const sex = document.getElementById('trSex').value;
+        const bl = document.getElementById('trBloodline').value || 'Wild';
+        const blCode = bl.slice(0, 2).toUpperCase();
+        const { code, total } = getTrackerFormStats();
+        const name = `${ph}-${sex}-${code}-${blCode}-${total}`;
+        document.getElementById('trackerNamePreview').textContent = name;
+        document.getElementById('trTotalPointsLabel').textContent = `Total Points: ${total}`;
+        return { name, blCode, code, total };
+      }
+
+      function renderTracker() {
+        const entries = state.trackerEntries || [];
+        document.getElementById('trackerCountBadge').textContent = entries.length;
+
+        const filter = document.getElementById('trFilterBreed').value || 'ALL';
+        const filterSex = (document.getElementById('trFilterSex') && document.getElementById('trFilterSex').value) || 'ALL';
+        const filterPh = (document.getElementById('trFilterPhenotype') && document.getElementById('trFilterPhenotype').value) || 'ALL';
+        const filterBl = (document.getElementById('trFilterBloodline') && document.getElementById('trFilterBloodline').value) || 'ALL';
+        const sortBy = (document.getElementById('trSortBy') && document.getElementById('trSortBy').value) || 'newest';
+
+        const filtered = entries.filter(e => {
+          if (filter !== 'ALL' && e.breed !== filter) return false;
+          if (filterSex !== 'ALL' && e.sex !== filterSex) return false;
+          if (filterPh !== 'ALL' && String(e.phenotype) !== filterPh) return false;
+          if (filterBl !== 'ALL' && e.bloodline !== filterBl) return false;
+          return true;
+        });
+
+        document.getElementById('trShowingLabel').textContent = `Showing ${filtered.length} of ${entries.length} logged`;
+
+        const container = document.getElementById('trackerListContainer');
+        if (!filtered.length) {
+          container.innerHTML = `<div class="rounded-xl border border-stone-300 dark:border-stone-800 bg-white dark:bg-[#121619] p-8 text-center text-sm text-stone-500 dark:text-stone-400">No creatures logged yet for this filter. Use the form above to add one!</div>`;
+          return;
+        }
+
+        const grouped = {};
+        filtered.forEach(e => {
+          if (!grouped[e.breed]) grouped[e.breed] = [];
+          grouped[e.breed].push(e);
+        });
+
+        container.innerHTML = Object.keys(grouped).sort().map(breed => {
+          const list = grouped[breed].slice();
+          if (sortBy === 'total_desc') list.sort((a, b) => (b.total || 0) - (a.total || 0));
+          else if (sortBy === 'total_asc') list.sort((a, b) => (a.total || 0) - (b.total || 0));
+          else if (sortBy === 'name_asc') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+          else if (sortBy === 'name_desc') list.sort((a, b) => String(b.name || '').localeCompare(String(a.name || '')));
+          else if (sortBy === 'sex') list.sort((a, b) => String(b.sex || '').localeCompare(String(a.sex || ''))); // M before F
+          else if (sortBy === 'bloodline') list.sort((a, b) => String(a.bloodline || '').localeCompare(String(b.bloodline || '')));
+          return `
+            <section class="rounded-xl border border-stone-300 dark:border-stone-800 bg-white dark:bg-[#121619] shadow-sm overflow-hidden">
+              <div class="px-5 py-3 bg-stone-50 dark:bg-[#171c20] border-b border-stone-200 dark:border-amber-500/20 flex items-center justify-between">
+                <h3 class="font-icarus text-base font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">${escapeHtml(breed)}</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">${list.length}</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="bg-stone-100/70 dark:bg-[#0f1215] text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400 border-b border-stone-200 dark:border-stone-800">
+                      <th class="px-4 py-2 font-semibold">Generated Name</th>
+                      <th class="px-3 py-2 font-semibold">Sex</th>
+                      <th class="px-3 py-2 font-semibold">Bloodline</th>
+                      <th class="px-3 py-2 font-semibold">Total</th>
+                      <th class="px-3 py-2 font-semibold">Notes</th>
+                      <th class="px-4 py-2 font-semibold text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-stone-200 dark:divide-stone-800/70">
+                    ${list.map(e => `
+                      <tr class="hover:bg-stone-50 dark:hover:bg-[#171c20]/70">
+                        <td class="px-4 py-2 font-mono font-bold text-stone-900 dark:text-amber-300 whitespace-nowrap">${escapeHtml(e.name)}</td>
+                        <td class="px-3 py-2 font-bold ${e.sex === 'M' ? 'text-sky-600 dark:text-sky-400' : 'text-pink-600 dark:text-pink-400'}">${escapeHtml(e.sex)}</td>
+                        <td class="px-3 py-2 text-stone-700 dark:text-stone-300">${escapeHtml(e.bloodline)}</td>
+                        <td class="px-3 py-2 font-mono font-bold text-emerald-600 dark:text-emerald-400">${e.total}</td>
+                        <td class="px-3 py-2 text-stone-500 dark:text-stone-400">${escapeHtml(e.notes || '—')}</td>
+                        <td class="px-4 py-2 text-right whitespace-nowrap space-x-2">
+                          <button type="button" data-edit-entry="${escapeHtml(e.id)}" class="text-amber-600 dark:text-amber-400 hover:underline font-semibold cursor-pointer">Edit</button>
+                          <button type="button" data-remove-entry="${escapeHtml(e.id)}" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold cursor-pointer">Remove</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-edit-entry]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-edit-entry');
+            const entry = (state.trackerEntries || []).find(e => e.id === id);
+            if (!entry) return;
+            editingEntryId = id;
+            document.getElementById('trBreed').value = entry.breed;
+            document.getElementById('trPhenotype').value = String(entry.phenotype);
+            document.getElementById('trSex').value = entry.sex;
+            document.getElementById('trBloodline').value = entry.bloodline;
+            document.getElementById('trNotes').value = entry.notes || '';
+            const statIds = ['gtInVig', 'gtInFit', 'gtInPhy', 'gtInRef', 'gtInTgh', 'gtInAdp', 'gtInIns'];
+            statIds.forEach((sId, idx) => {
+              document.getElementById(sId).value = (entry.stats && entry.stats[idx] != null) ? entry.stats[idx] : 0;
+            });
+            updateTrackerPreview();
+            document.getElementById('logCreatureBtn').textContent = 'Save Changes';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            document.getElementById('trackerView').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast(`Editing ${entry.name}`);
+          });
+        });
+        container.querySelectorAll('[data-remove-entry]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-remove-entry');
+            if (editingEntryId === id) {
+              editingEntryId = null;
+              document.getElementById('logCreatureBtn').textContent = '+ Log Creature';
+              document.getElementById('cancelEditBtn').classList.add('hidden');
+              document.getElementById('trNotes').value = '';
+            }
+            state.trackerEntries = state.trackerEntries.filter(e => e.id !== id);
+            saveState();
+            renderTracker();
+            renderPairSuggestions();
+            showToast('Entry removed');
+          });
+        });
+      }
+
+      function renderPairSuggestions() {
+        const breed = document.getElementById('sugBreed').value;
+        const goal = document.getElementById('sugGoal').value;
+        const targetWrap = document.getElementById('sugTargetWrap');
+        const targetLabel = document.getElementById('sugTargetLabel');
+        const targetSel = document.getElementById('sugTarget');
+        const statWrap = document.getElementById('sugStatWrap');
+        const statLabel = document.getElementById('sugStatLabel');
+        const statSel = document.getElementById('sugStat');
+        const resultsEl = document.getElementById('sugResults');
+
+        const breedEntries = (state.trackerEntries || []).filter(e => e.breed === breed);
+        const males = breedEntries.filter(e => e.sex === 'M');
+        const females = breedEntries.filter(e => e.sex === 'F');
+
+        if (goal === 'genotype') {
+          targetWrap.classList.remove('hidden');
+          if (targetLabel) targetLabel.textContent = 'Genotype Strategy';
+          const prev = targetSel.value;
+          const genoOpts = [
+            { val: 'total', label: 'Highest Total Points (Max Stat)' },
+            { val: 'pacman', label: 'Dump Single Stat' },
+            { val: 'max', label: 'Max Single Stat' }
+          ];
+          targetSel.innerHTML = genoOpts.map(o => `<option value="${o.val}">${escapeHtml(o.label)}</option>`).join('');
+          targetSel.value = (prev && genoOpts.some(o => o.val === prev)) ? prev : 'total';
+
+          if (targetSel.value === 'pacman' || targetSel.value === 'max') {
+            statWrap.classList.remove('hidden');
+            if (statLabel) statLabel.textContent = targetSel.value === 'pacman' ? 'Dump Stat (to 0)' : 'Stat to Max (to 10)';
+          } else {
+            statWrap.classList.add('hidden');
+          }
+        } else if (goal === 'phenotype') {
+          targetWrap.classList.remove('hidden');
+          statWrap.classList.add('hidden');
+          if (targetLabel) targetLabel.textContent = 'Target Value';
+          const prev = targetSel.value;
+          const opts = Array.from(new Set(breedEntries.map(e => String(e.phenotype)))).sort();
+          targetSel.innerHTML = opts.map(v => `<option value="${escapeHtml(v)}">Phenotype ${escapeHtml(v)}</option>`).join('');
+          if (prev && opts.includes(prev)) targetSel.value = prev;
+        } else if (goal === 'bloodline') {
+          targetWrap.classList.remove('hidden');
+          statWrap.classList.add('hidden');
+          if (targetLabel) targetLabel.textContent = 'Target Value';
+          const prev = targetSel.value;
+          const opts = Array.from(new Set(breedEntries.map(e => e.bloodline))).sort();
+          targetSel.innerHTML = opts.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+          if (prev && opts.includes(prev)) targetSel.value = prev;
+        } else {
+          targetWrap.classList.add('hidden');
+          statWrap.classList.add('hidden');
+        }
+
+        if (!males.length || !females.length) {
+          resultsEl.innerHTML = `<div class="col-span-full text-center text-xs text-stone-500 dark:text-stone-400 py-5 border border-dashed border-stone-300 dark:border-stone-700 rounded-lg">Log at least 1 Male and 1 Female <strong>${escapeHtml(breed)}</strong> to see breeding pair suggestions.</div>`;
+          return;
+        }
+
+        const statIdxMap = { vig: 0, fit: 1, phy: 2, ref: 3, tgh: 4, adp: 5, ins: 6 };
+        const pairs = [];
+
+        males.forEach(m => {
+          females.forEach(f => {
+            let score = 0;
+            let badge = '';
+            let detail = '';
+
+            if (goal === 'genotype') {
+              const strat = targetSel.value || 'total';
+              const statKey = statSel.value || 'ins';
+              if (strat === 'total') {
+                const avg = (m.total + f.total) / 2;
+                const ceiling = (m.stats || []).reduce((acc, v, idx) => acc + Math.max(v, (f.stats && f.stats[idx]) || 0), 0);
+                score = avg * 1.5 + ceiling;
+                badge = `Avg ${avg.toFixed(1)} · Ceiling ${ceiling}`;
+                detail = `Combines highest average total (${m.total} + ${f.total}) with a max stat ceiling of ${ceiling}.`;
+              } else if (strat === 'pacman') {
+                const dumpKey = statKey;
+                const dumpIdx = statIdxMap[dumpKey] != null ? statIdxMap[dumpKey] : 6;
+                const mDump = (m.stats && m.stats[dumpIdx]) || 0;
+                const fDump = (f.stats && f.stats[dumpIdx]) || 0;
+                const avgDump = (mDump + fDump) / 2;
+                const mOther = m.total - mDump;
+                const fOther = f.total - fDump;
+                const avgOther = (mOther + fOther) / 2;
+                const otherCeiling = (m.stats || []).reduce((acc, v, idx) => idx === dumpIdx ? acc : acc + Math.max(v, (f.stats && f.stats[idx]) || 0), 0);
+                score = (10 - avgDump) * 8 + avgOther * 1.5 + otherCeiling * 0.8;
+                badge = `Dump ${dumpKey.toUpperCase()}: ${mDump}/${fDump} · Ceiling ${otherCeiling}/60`;
+                detail = `Breeds ${dumpKey.toUpperCase()} down (${mDump} + ${fDump}) while maximizing the other 6 stats (avg ${avgOther.toFixed(1)}, ceiling ${otherCeiling}/60).`;
+              } else if (strat === 'max') {
+                const statIdx = statIdxMap[statKey] != null ? statIdxMap[statKey] : 0;
+                const mVal = (m.stats && m.stats[statIdx]) || 0;
+                const fVal = (f.stats && f.stats[statIdx]) || 0;
+                const avgVal = (mVal + fVal) / 2;
+                score = avgVal * 10 + (m.total + f.total) * 0.2;
+                badge = `${statKey.toUpperCase()}: ${mVal} / ${fVal}`;
+                detail = `Prioritizes pushing ${statKey.toUpperCase()} higher (avg ${avgVal.toFixed(1)}) with ${m.total + f.total} combined total.`;
+              }
+            } else if (goal === 'phenotype') {
+              const target = targetSel.value;
+              const mMatch = String(m.phenotype) === target ? 1 : 0;
+              const fMatch = String(f.phenotype) === target ? 1 : 0;
+              const chance = mMatch && fMatch ? 80 : (mMatch || fMatch ? 40 : 0);
+              score = chance * 10 + (m.total + f.total);
+              badge = `${chance}% Match`;
+              detail = `Both matching parents give ~80% chance to pass Phenotype ${escapeHtml(target)}.`;
+            } else if (goal === 'bloodline') {
+              const target = targetSel.value;
+              const mMatch = m.bloodline === target ? 1 : 0;
+              const fMatch = f.bloodline === target ? 1 : 0;
+              const chance = mMatch && fMatch ? 80 : (mMatch || fMatch ? 40 : 0);
+              score = chance * 10 + (m.total + f.total);
+              badge = `${chance}% Match`;
+              detail = `Both matching parents give ~80% chance to pass ${escapeHtml(target)} bloodline.`;
+            }
+
+            pairs.push({ m, f, score, badge, detail });
+          });
+        });
+
+        pairs.sort((a, b) => b.score - a.score);
+        const top = pairs.slice(0, 3);
+
+        resultsEl.innerHTML = top.map((p, i) => {
+          const isBest = i === 0;
+          const mNote = p.m.notes ? ` <span class="text-stone-400 font-normal">&mdash; ${escapeHtml(p.m.notes)}</span>` : '';
+          const fNote = p.f.notes ? ` <span class="text-stone-400 font-normal">&mdash; ${escapeHtml(p.f.notes)}</span>` : '';
+          return `
+            <div class="rounded-lg border ${isBest ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-[#0f1215]'} p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-icarus text-xs font-bold uppercase tracking-wider ${isBest ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-500 dark:text-stone-400'}">${isBest ? 'Best Match' : `Option #${i + 1}`}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-amber-300">${p.badge}</span>
+              </div>
+              <div class="space-y-1 text-xs font-mono">
+                <div><span class="text-sky-600 dark:text-sky-400 font-bold">M:</span> <span class="font-semibold text-stone-800 dark:text-stone-100">${escapeHtml(p.m.name)}</span>${mNote}</div>
+                <div><span class="text-pink-600 dark:text-pink-400 font-bold">F:</span> <span class="font-semibold text-stone-800 dark:text-stone-100">${escapeHtml(p.f.name)}</span>${fNote}</div>
+              </div>
+              <div class="text-[11px] text-stone-600 dark:text-stone-400 leading-snug">${p.detail}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ---- TAB & HEADER EVENTS ----
+      const guideView = document.getElementById('guideView');
+      const trackerView = document.getElementById('trackerView');
+      const tabGuideBtn = document.getElementById('tabGuideBtn');
+      const tabTrackerBtn = document.getElementById('tabTrackerBtn');
+
+      function setActiveTab(tab) {
+        activeTab = tab;
+        const isTracker = tab === 'tracker';
+        guideView.classList.toggle('hidden', isTracker);
+        trackerView.classList.toggle('hidden', !isTracker);
+        tabGuideBtn.className = isTracker
+          ? 'font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer icarus-tab-inactive'
+          : 'font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer icarus-tab-active';
+        tabTrackerBtn.className = isTracker
+          ? 'font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer inline-flex items-center gap-2 icarus-tab-active'
+          : 'font-icarus uppercase px-4 py-2 text-sm font-bold transition cursor-pointer inline-flex items-center gap-2 icarus-tab-inactive';
+        if (isTracker) {
+          populateTrackerSelects();
+          updateTrackerPreview();
+          renderTracker();
+          renderPairSuggestions();
+        }
+      }
+
+      tabGuideBtn.addEventListener('click', () => setActiveTab('guide'));
+      tabTrackerBtn.addEventListener('click', () => setActiveTab('tracker'));
+
+      document.getElementById('expandAllBtn').addEventListener('click', () => {
+        ['sec-genotypes', 'sec-pacman', 'sec-bloodlines', 'sec-suggestions', 'sec-phenotypes'].forEach(id => { state.openSections[id] = true; });
+        DEFAULT_PHENOTYPES.forEach(p => { state.openCreatures[p.name] = true; });
+        saveState();
+        renderReferenceGuide();
+      });
+
+      document.getElementById('collapseAllBtn').addEventListener('click', () => {
+        ['sec-genotypes', 'sec-pacman', 'sec-bloodlines', 'sec-suggestions', 'sec-phenotypes'].forEach(id => { state.openSections[id] = false; });
+        state.openCreatures = {};
+        saveState();
+        renderReferenceGuide();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        renderReferenceGuide();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearSearchBtn.classList.add('hidden');
+        renderReferenceGuide();
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      document.getElementById('copyPreviewBtn').addEventListener('click', () => {
+        copyText(document.getElementById('trackerNamePreview').textContent, 'Preview name copied!');
+      });
+
+      ['trPhenotype', 'trSex', 'trBloodline'].forEach(id => {
+        document.getElementById(id).addEventListener('change', updateTrackerPreview);
+      });
+      document.querySelectorAll('.gt-stat-input').forEach(el => {
+        el.addEventListener('input', updateTrackerPreview);
+      });
+
+      function resetEditMode() {
+        editingEntryId = null;
+        document.getElementById('logCreatureBtn').textContent = '+ Log Creature';
+        document.getElementById('cancelEditBtn').classList.add('hidden');
+        document.getElementById('trNotes').value = '';
+      }
+
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        resetEditMode();
+        showToast('Edit canceled');
+      });
+
+      document.getElementById('logCreatureBtn').addEventListener('click', () => {
+        const breed = document.getElementById('trBreed').value;
+        const phenotype = document.getElementById('trPhenotype').value;
+        const sex = document.getElementById('trSex').value;
+        const bloodline = document.getElementById('trBloodline').value;
+        const notes = document.getElementById('trNotes').value.trim();
+        const { nums, total } = getTrackerFormStats();
+        const { name, blCode } = updateTrackerPreview();
+
+        if (editingEntryId) {
+          const idx = state.trackerEntries.findIndex(e => e.id === editingEntryId);
+          if (idx !== -1) {
+            state.trackerEntries[idx] = {
+              ...state.trackerEntries[idx],
+              breed, phenotype, sex, stats: nums, bloodline, blCode, total, name, notes
+            };
+          }
+          resetEditMode();
+          showToast(`Updated ${name}`);
+        } else {
+          state.trackerEntries.unshift({
+            id: 'cr-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            breed, phenotype, sex, stats: nums, bloodline, blCode, total, name, notes
+          });
+          document.getElementById('trNotes').value = '';
+          showToast(`Logged ${name}`);
+        }
+        saveState();
+        populateTrackerSelects();
+        renderTracker();
+        renderPairSuggestions();
+      });
+
+      document.getElementById('trFilterBreed').addEventListener('change', renderTracker);
+      document.getElementById('trFilterSex').addEventListener('change', renderTracker);
+      document.getElementById('trFilterPhenotype').addEventListener('change', renderTracker);
+      document.getElementById('trFilterBloodline').addEventListener('change', renderTracker);
+      document.getElementById('trSortBy').addEventListener('change', renderTracker);
+      document.getElementById('sugBreed').addEventListener('change', renderPairSuggestions);
+      document.getElementById('sugGoal').addEventListener('change', renderPairSuggestions);
+      document.getElementById('sugTarget').addEventListener('change', renderPairSuggestions);
+      document.getElementById('sugStat').addEventListener('change', renderPairSuggestions);
+      // Init
+      populateTrackerSelects();
+      updateTrackerPreview();
+      renderReferenceGuide();
+      renderTracker();
+      renderPairSuggestions();
+    })();
+  </script>
+</body>
+</html>
