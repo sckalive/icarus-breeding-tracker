@@ -1095,13 +1095,16 @@
         }
 
         const statIdxMap = { vig: 0, fit: 1, phy: 2, ref: 3, tgh: 4, adp: 5, ins: 6 };
+        const statNames = ['VIG', 'FIT', 'PHY', 'REF', 'TGH', 'ADP', 'INS'];
         const pairs = [];
 
         males.forEach(m => {
           females.forEach(f => {
             let score = 0;
+            let boostScore = 0;
             let badge = '';
             let detail = '';
+            let statNote = '';
 
             if (goal === 'genotype') {
               const strat = targetSel.value || 'total';
@@ -1123,8 +1126,17 @@
                 const avgOther = (mOther + fOther) / 2;
                 const otherCeiling = (m.stats || []).reduce((acc, v, idx) => idx === dumpIdx ? acc : acc + Math.max(v, (f.stats && f.stats[idx]) || 0), 0);
                 score = (10 - avgDump) * 8 + avgOther * 1.5 + otherCeiling * 0.8;
+                // Outcross / Stat-Booster score prioritizes raising the weakest non-dump stats even if dump stat is slightly higher
+                const weakestTwo = (m.stats || [])
+                  .map((v, idx) => idx === dumpIdx ? null : { name: statNames[idx], max: Math.max(v, (f.stats && f.stats[idx]) || 0) })
+                  .filter(Boolean)
+                  .sort((a, b) => a.max - b.max)
+                  .slice(0, 2);
+                const weakSum = weakestTwo.reduce((acc, w) => acc + w.max, 0);
+                boostScore = weakSum * 6 + otherCeiling * 1.2 + avgOther - avgDump * 1.5;
                 badge = `Dump ${dumpKey.toUpperCase()}: ${mDump}/${fDump} · Ceiling ${otherCeiling}/60`;
                 detail = `Breeds ${dumpKey.toUpperCase()} down (${mDump} + ${fDump}) while maximizing the other 6 stats (avg ${avgOther.toFixed(1)}, ceiling ${otherCeiling}/60).`;
+                statNote = `Lowest kept stats (ceiling): ${weakestTwo.map(w => `${w.name} ${w.max}`).join(', ')}`;
               } else if (strat === 'max') {
                 const statIdx = statIdxMap[statKey] != null ? statIdxMap[statKey] : 0;
                 const mVal = (m.stats && m.stats[statIdx]) || 0;
@@ -1152,21 +1164,50 @@
               detail = `Both matching parents give ~80% chance to pass ${escapeHtml(target)} bloodline.`;
             }
 
-            pairs.push({ m, f, score, badge, detail });
+            const sig = `${m.name}|${f.name}`;
+            pairs.push({ m, f, score, boostScore, badge, detail, statNote, sig });
           });
         });
 
         pairs.sort((a, b) => b.score - a.score);
-        const top = pairs.slice(0, 3);
+        // Deduplicate twin/clone pairs so all 3 cards show distinct stat pairings
+        const seen = new Set();
+        const uniquePairs = [];
+        for (const p of pairs) {
+          if (seen.has(p.sig)) continue;
+          seen.add(p.sig);
+          uniquePairs.push(p);
+        }
+
+        const top = uniquePairs.slice(0, 2);
+        const isPacman = goal === 'genotype' && (targetSel.value === 'pacman');
+        if (isPacman && uniquePairs.length > 2) {
+          const boostCandidates = uniquePairs.slice(2).sort((a, b) => b.boostScore - a.boostScore);
+          const booster = boostCandidates[0];
+          booster.isBooster = true;
+          top.push(booster);
+        } else if (uniquePairs.length > 2) {
+          top.push(uniquePairs[2]);
+        }
 
         resultsEl.innerHTML = top.map((p, i) => {
           const isBest = i === 0;
+          const isBoost = !!p.isBooster;
           const mNote = p.m.notes ? ` <span class="text-stone-400 font-normal">&mdash; ${escapeHtml(p.m.notes)}</span>` : '';
           const fNote = p.f.notes ? ` <span class="text-stone-400 font-normal">&mdash; ${escapeHtml(p.f.notes)}</span>` : '';
+          const cardCls = isBest
+            ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/20'
+            : (isBoost
+              ? 'border-amber-500/60 bg-amber-50/30 dark:bg-amber-950/20'
+              : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-[#0f1215]');
+          const labelCls = isBest
+            ? 'text-emerald-700 dark:text-emerald-400'
+            : (isBoost ? 'text-amber-700 dark:text-amber-400' : 'text-stone-500 dark:text-stone-400');
+          const labelText = isBest ? 'Best Match' : (isBoost ? 'Stat Booster / Outcross' : `Option #${i + 1}`);
           return `
-            <div class="rounded-lg border ${isBest ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-stone-200 dark:border-stone-800 bg-stone-50/60 dark:bg-[#0f1215]'} p-3.5 space-y-2">
+            <div class="rounded-lg border ${cardCls} p-3.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-icarus text-xs font-bold uppercase tracking-wider ${isBest ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-500 dark:text-stone-400'}">${isBest ? 'Best Match' : `Option #${i + 1}`}</span>
+                <span class="font-icarus text-xs font-bold uppercase tracking-wider ${labelCls}">${labelText}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-200/80 dark:bg-stone-800 text-stone-700 dark:text-amber-300">${p.badge}</span>
               </div>
               <div class="space-y-1 text-xs font-mono">
@@ -1174,6 +1215,7 @@
                 <div><span class="text-pink-600 dark:text-pink-400 font-bold">F:</span> <span class="font-semibold text-stone-800 dark:text-stone-100">${escapeHtml(p.f.name)}</span>${fNote}</div>
               </div>
               <div class="text-[11px] text-stone-600 dark:text-stone-400 leading-snug">${p.detail}</div>
+              ${p.statNote ? `<div class="text-[10px] font-mono text-amber-700 dark:text-amber-300/90 pt-1 border-t border-stone-200/60 dark:border-stone-800/80">${escapeHtml(p.statNote)}</div>` : ''}
             </div>
           `;
         }).join('');
